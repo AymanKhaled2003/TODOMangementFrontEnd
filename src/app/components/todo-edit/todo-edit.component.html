@@ -1,0 +1,66 @@
+<div class="container">
+    <div class="card">
+        <div *ngIf="error" class="error-message">
+            <span>{{ error }}</span>
+            <button class="error-close" (click)="error = null">&times;</button>
+        </div>
+
+        <h2>Edit Todo</h2>
+
+        <div *ngIf="loading" class="loading">
+            Loading todo...
+        </div>
+
+        <form *ngIf="!loading" (ngSubmit)="onSubmit()" #todoForm="ngForm">
+            <div class="form-group">
+                <label for="title">Title *</label>
+                <input type="text" id="title" name="title" class="form-control" [(ngModel)]="todo.title" required
+                    maxlength="100" placeholder="Enter todo title" />
+                <div *ngIf="submitted && (!todo.title || !todo.title.trim())" class="form-error">
+                    Title is required
+                </div>
+                <div *ngIf="submitted && todo.title && todo.title.trim().length > 100" class="form-error">
+                    Title cannot exceed 100 characters
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="description">Description</label>
+                <textarea id="description" name="description" class="form-control" [(ngModel)]="todo.description"
+                    placeholder="Enter todo description (optional)" rows="4"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="status">Status *</label>
+                <select id="status" name="status" class="form-control" [(ngModel)]="todo.status" required>
+                    <option *ngFor="let status of statusOptions" [value]="status">
+                        {{ TodoStatusLabels[status] }}
+                    </option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="priority">Priority *</label>
+                <select id="priority" name="priority" class="form-control" [(ngModel)]="todo.priority" required>
+                    <option *ngFor="let priority of priorityOptions" [value]="priority">
+                        {{ TodoPriorityLabels[priority] }}
+                    </option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="dueDate">Due Date</label>
+                <input type="date" id="dueDate" name="dueDate" class="form-control" [(ngModel)]="todo.dueDate" />
+            </div>
+
+            <div class="flex gap-10 mt-20">
+                <button type="submit" class="btn btn-success" [disabled]="saving">
+                    {{ saving ? 'Saving...' : 'Update Todo' }}
+                </button>
+                <button type="button" class="btn btn-secondary" (click)="cancel()" [disabled]="saving">
+                    Cancel
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

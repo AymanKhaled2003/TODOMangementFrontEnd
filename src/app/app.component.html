@@ -1,0 +1,19 @@
+<div class="app-container">
+    <header class="header">
+        <div class="container">
+            <h1>{{ title }}</h1>
+            <nav class="nav-links">
+                <a routerLink="/todos" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+                    All Todos
+                </a>
+                <a routerLink="/todos/create" routerLinkActive="active">
+                    Create Todo
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <router-outlet></router-outlet>
+    </main>
+</div>

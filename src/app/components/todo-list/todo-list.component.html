@@ -1,0 +1,78 @@
+<div class="container">
+    <div class="card">
+        <div *ngIf="error" class="error-message">
+            <span>{{ error }}</span>
+            <button class="error-close" (click)="error = null">&times;</button>
+        </div>
+
+        <div class="flex justify-between align-center mb-20">
+            <h2>Todo List</h2>
+            <a routerLink="/todos/create" class="btn btn-primary">
+                + Create New Todo
+            </a>
+        </div>
+
+        <div *ngIf="loading" class="loading">
+            Loading todos...
+        </div>
+
+        <div *ngIf="!loading && todos.length === 0" class="empty-state">
+            <h3>No Todos Found</h3>
+            <p>Get started by creating your first todo!</p>
+            <a routerLink="/todos/create" class="btn btn-primary mt-20">
+                Create Todo
+            </a>
+        </div>
+
+        <table *ngIf="!loading && todos.length > 0" class="table">
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Status</th>
+                    <th>Priority</th>
+                    <th>Due Date</th>
+                    <th>Created</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let todo of todos">
+                    <td>
+                        <strong>{{ todo.title }}</strong>
+                        <div *ngIf="todo.description" style="font-size: 12px; color: #666; margin-top: 4px;">
+                            {{ todo.description.length > 50 ? (todo.description.substring(0, 50) + '...') :
+                            todo.description }}
+                        </div>
+                    </td>
+                    <td>
+                        <span class="badge" [ngClass]="getStatusClass(todo.status)">
+                            {{ TodoStatusLabels[todo.status] }}
+                        </span>
+                    </td>
+                    <td>
+                        <span class="badge" [ngClass]="getPriorityClass(todo.priority)">
+                            {{ TodoPriorityLabels[todo.priority] }}
+                        </span>
+                    </td>
+                    <td>{{ formatDate(todo.dueDate) }}</td>
+                    <td>{{ formatDate(todo.createAt) }}</td>
+                    <td>
+                        <div class="actions">
+                            <a [routerLink]="['/todos', todo.id]" class="btn btn-secondary btn-small">
+                                View
+                            </a>
+                            <a [routerLink]="['/todos/edit', todo.id]" class="btn btn-primary btn-small">
+                                Edit
+                            </a>
+                            <button (click)="toggleTodoStatus(todo.id)" class="btn btn-success btn-small"
+                                [disabled]="todo.status === TodoStatus.Completed"
+                                [ngClass]="{'btn-disabled': todo.status === TodoStatus.Completed}">
+                                {{ getNextStatusLabel(todo.status) }}
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

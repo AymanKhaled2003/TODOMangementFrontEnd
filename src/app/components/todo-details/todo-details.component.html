@@ -1,0 +1,82 @@
+<div class="container">
+    <div class="card">
+        <div *ngIf="error" class="error-message">
+            <span>{{ error }}</span>
+            <button class="error-close" (click)="error = null">&times;</button>
+        </div>
+
+        <div *ngIf="loading" class="loading">
+            Loading todo details...
+        </div>
+
+        <div *ngIf="!loading && todo">
+            <div class="flex justify-between align-center mb-20">
+                <h2>Todo Details</h2>
+                <div class="flex gap-10">
+                    <a [routerLink]="['/todos/edit', todo.id]" class="btn btn-primary">
+                        Edit
+                    </a>
+                    <button (click)="toggleTodoStatus()" class="btn btn-success"
+                        [disabled]="todo.status === TodoStatus.Completed"
+                        [ngClass]="{'btn-disabled': todo.status === TodoStatus.Completed}">
+                        {{ getNextStatusLabel(todo.status) }}
+                    </button>
+                    <button (click)="goBack()" class="btn btn-secondary">
+                        Back to List
+                    </button>
+                </div>
+            </div>
+
+            <div class="detail-section">
+                <div class="detail-row">
+                    <div class="detail-label">Title:</div>
+                    <div class="detail-value">
+                        <strong style="font-size: 18px;">{{ todo.title }}</strong>
+                    </div>
+                </div>
+
+                <div class="detail-row">
+                    <div class="detail-label">Description:</div>
+                    <div class="detail-value">
+                        <p style="white-space: pre-wrap; margin: 0;">
+                            {{ todo.description || 'No description provided' }}
+                        </p>
+                    </div>
+                </div>
+
+                <div class="detail-row">
+                    <div class="detail-label">Status:</div>
+                    <div class="detail-value">
+                        <span class="badge" [ngClass]="getStatusClass(todo.status)">
+                            {{ TodoStatusLabels[todo.status] }}
+                        </span>
+                    </div>
+                </div>
+
+                <div class="detail-row">
+                    <div class="detail-label">Priority:</div>
+                    <div class="detail-value">
+                        <span class="badge" [ngClass]="getPriorityClass(todo.priority)">
+                            {{ TodoPriorityLabels[todo.priority] }}
+                        </span>
+                    </div>
+                </div>
+
+                <div class="detail-row">
+                    <div class="detail-label">Due Date:</div>
+                    <div class="detail-value">{{ formatDateOnly(todo.dueDate) }}</div>
+                </div>
+
+                <div class="detail-row">
+                    <div class="detail-label">Created At:</div>
+                    <div class="detail-value">{{ formatDate(todo.createAt) }}</div>
+                </div>
+
+                <div class="detail-row">
+                    <div class="detail-label">Last Modified:</div>
+                    <div class="detail-value">{{ formatDate(todo.lastModifiedDate) }}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
